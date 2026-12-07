@@ -2,8 +2,9 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>신준영 대성전 · SANCTUM OF SHIN JUNYOUNG</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312100d'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23d4af6a' stroke-width='2.5'/%3E%3Cpolygon points='32,12 36,28 52,32 36,36 32,52 28,36 12,32 28,28' fill='%23f1dcaa'/%3E%3C/svg%3E" />
   <meta name="description" content="시대의 광휘이자 절대적 기준, 신준영의 성화와 진본 성유물을 봉안하고 천상 강림을 맞이하는 디지털 대성전." />
 </head>
 <body>
@@ -15,7 +16,7 @@
     <div class="praise-layer" id="praiseLayer" aria-hidden="true"></div>
 
     <!-- ====================================================================
-         OPENING CURTAIN — MONUMENTAL TWIN CATHEDRAL DOORS
+         OPENING CURTAIN — TWIN CATHEDRAL DOORS
          ==================================================================== -->
     <div class="sanctum-curtain" id="sanctumCurtain" role="region" aria-label="신준영 대성전 정문">
       <div class="gate-panel left-gate" aria-hidden="true">
@@ -28,8 +29,8 @@
       <div class="gate-centerpiece">
         <div class="gate-seal-medallion">
           <svg class="gate-seal-ring" viewBox="0 0 220 220" fill="none" aria-hidden="true">
-            <circle cx="110" cy="110" r="106" stroke="#C89F56" stroke-width="1" stroke-dasharray="3 6" opacity="0.85" />
-            <circle cx="110" cy="110" r="96" stroke="#EAD29E" stroke-width="0.9" opacity="0.65" />
+            <circle cx="110" cy="110" r="106" stroke="#C89F56" stroke-width="1" stroke-dasharray="3 6" opacity="0.8" />
+            <circle cx="110" cy="110" r="96" stroke="#EAD29E" stroke-width="0.9" opacity="0.55" />
             <polygon points="110,4 114,13 110,22 106,13" fill="#EAD29E" />
             <polygon points="110,198 114,207 110,216 106,207" fill="#EAD29E" />
             <polygon points="4,110 13,106 22,110 13,114" fill="#EAD29E" />
@@ -40,27 +41,29 @@
           </div>
         </div>
 
-        <p class="gate-kicker">PORTA GLORIAE · SANCTUM IMPERIALE</p>
+        <p class="gate-kicker">SANCTUM IMPERIALE</p>
         <h2 class="gate-title">신준영 대성전</h2>
         <p class="gate-sub">
-          시대의 광휘이자 절대적 기준, 신준영의 성전 정문 앞에 서셨습니다.<br />
-          경건히 대문을 열고 천상의 합창과 함께 강림을 맞이하십시오.
+          시대의 광휘이자 절대적 기준, 신준영의 성전 정문입니다.<br />
+          대문을 열고 천상의 합창과 함께 강림을 맞이하십시오.
         </p>
 
         <div class="gate-actions">
           <button type="button" id="enterSanctumBtn" class="gate-enter-btn" autofocus>
-            <span aria-hidden="true">✦</span>
-            <span>대문 개방 · 성전 입장</span>
+            <svg class="ctrl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M12 2.5 14.6 9.4 21.5 12 14.6 14.6 12 21.5 9.4 14.6 2.5 12 9.4 9.4 12 2.5Z" />
+            </svg>
+            <span>대문 개방 · 입장</span>
           </button>
           <button type="button" id="enterSilentBtn" class="gate-silent-btn">
-            소리 없이 고요히 입장
+            소리 없이 입장
           </button>
         </div>
       </div>
     </div>
 
     <!-- ====================================================================
-         GRAND EPIPHANY CINEMATIC ULTIMATE OVERLAY
+         GRAND EPIPHANY CINEMATIC OVERLAY
          ==================================================================== -->
     <div class="epiphany-overlay" id="epiphanyOverlay" role="dialog" aria-modal="true" aria-labelledby="epiphanyHeadline" hidden>
       <div class="epiphany-letterbox-top" aria-hidden="true"></div>
@@ -101,15 +104,15 @@
         <img class="epiphany-cutout" data-asset="thumbsupCutout" alt="엄지척으로 강림하는 신준영" fetchpriority="low" />
         <p class="epiphany-kicker">天上天下 · GRAND EPIPHANY</p>
         <h2 class="epiphany-headline" id="epiphanyHeadline">「신준영이 그대의 운명을 윤허하노라」</h2>
-        <span class="epiphany-dismiss-hint">화면을 클릭하거나 Esc를 누르면 성전으로 복귀합니다</span>
+        <span class="epiphany-dismiss-hint">화면을 누르거나 Esc 키로 복귀</span>
       </div>
       <div class="epiphany-letterbox-bottom" aria-hidden="true"></div>
     </div>
 
-    <!-- Corner Thumbs-Up Blessing Pop-up -->
+    <!-- Compact Corner Blessing Badge -->
     <div class="blessing-pop" id="blessingPop" aria-hidden="true">
-      <div class="blessing-speech" id="blessingSpeech">신준영이 이를 윤허하노라</div>
       <img class="blessing-cutout-img" id="blessingCutoutImg" data-asset="thumbsupCutout" alt="" fetchpriority="low" />
+      <div class="blessing-speech" id="blessingSpeech">신준영이 이를 윤허하노라</div>
     </div>
 
     <!-- ====================================================================
@@ -122,32 +125,41 @@
           <span>신준영 대성전</span>
         </a>
 
-        <nav aria-label="성전 주요 구역">
+        <nav class="sanctum-nav" aria-label="성전 주요 구역">
           <ul class="nav-links">
-            <li><a href="#sanctuary-top">대성전</a></li>
+            <li><a href="#sanctuary-top" aria-current="location">대성전</a></li>
             <li><a href="#sacred-gallery">성화전</a></li>
-            <li><a href="#offering-altar">봉헌 제단</a></li>
-            <li><a href="#daily-oracle">오늘의 신탁</a></li>
+            <li><a href="#offering-altar">제단</a></li>
+            <li><a href="#daily-oracle">신탁</a></li>
             <li><a href="#sacred-canon">복음서</a></li>
             <li><a href="#devotee-chronicle">찬양록</a></li>
           </ul>
         </nav>
 
         <div class="header-controls">
-          <button type="button" id="audioToggleBtn" class="ctrl-btn" aria-pressed="false" title="대성전 오르간 성가 켜기 또는 끄기">
-            <span aria-hidden="true">♪</span>
-            <span id="audioLabel">성가 끔</span>
+          <button type="button" id="audioToggleBtn" class="ctrl-btn ctrl-btn-icon" aria-pressed="false" aria-label="성가 켜기 또는 끄기" title="성가 켜기">
+            <svg class="ctrl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+            <span class="ctrl-label">성가 <span id="audioStateText">끔</span></span>
           </button>
-          <button type="button" id="motionToggleBtn" class="ctrl-btn" title="배경 연출 정지 또는 재생">
-            <span id="motionLabel">연출 정지</span>
+          <button type="button" id="motionToggleBtn" class="ctrl-btn ctrl-btn-icon" aria-pressed="false" aria-label="배경 연출 정지 또는 재생" title="배경 연출 정지">
+            <svg class="ctrl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M12 2.5 14.6 9.4 21.5 12 14.6 14.6 12 21.5 9.4 14.6 2.5 12 9.4 9.4 12 2.5Z" />
+            </svg>
+            <span class="ctrl-label">연출 <span id="motionStateText">정지</span></span>
           </button>
-          <button type="button" id="replayGateBtn" class="ctrl-btn" title="대문 개방 연출 다시 보기">
-            <span class="btn-hide-sm">개문 재현</span>
-            <span aria-hidden="true">⛩</span>
+          <button type="button" id="replayGateBtn" class="ctrl-btn ctrl-btn-icon" aria-label="대문 개방 다시 보기" title="대문 개방 다시 보기">
+            <svg class="ctrl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4 21h16" />
+              <path d="M6 21V11a6 6 0 0 1 12 0v10" />
+              <path d="M12 5v16" />
+            </svg>
+            <span class="ctrl-label">개문</span>
           </button>
-          <button type="button" id="openCertBtn" class="ctrl-btn ctrl-btn-accent">
-            <span>입교 증서</span>
-          </button>
+          <button type="button" id="openCertBtn" class="ctrl-btn ctrl-btn-accent" aria-label="공식 신도 임명장 열기">임명장</button>
         </div>
       </div>
     </header>
@@ -156,7 +168,7 @@
       <!-- ==================================================================
            HERO — FRESCO SPOTLIGHT + CENTRAL PORTRAIT RELIQUARY
            ================================================================== -->
-      <section class="hero" id="sanctuary-top" aria-labelledby="hero-heading">
+      <section class="hero" id="sanctuary-top" tabindex="-1" aria-labelledby="hero-heading">
         <div class="hero-fresco-stage" aria-hidden="true">
           <img class="hero-fresco-base" data-asset="ascensionFresco" alt="" />
           <img class="hero-fresco-reveal" data-asset="ascensionFresco" alt="" />
@@ -214,46 +226,51 @@
           </div>
 
           <div class="icon-mode-switch" role="group" aria-label="중앙 성상 표시 모드">
-            <button type="button" class="icon-mode-btn" data-icon-mode="oil" aria-pressed="true">유화 어진</button>
-            <button type="button" class="icon-mode-btn" data-icon-mode="bust" aria-pressed="false">대리석 흉상</button>
-            <button type="button" class="icon-mode-btn" data-icon-mode="real" aria-pressed="false">실사 진본</button>
-            <button type="button" class="icon-mode-btn" data-icon-mode="fresco" aria-pressed="false">천상 벽화</button>
+            <button type="button" class="icon-mode-btn" data-icon-mode="oil" aria-pressed="true">유화</button>
+            <button type="button" class="icon-mode-btn" data-icon-mode="bust" aria-pressed="false">흉상</button>
+            <button type="button" class="icon-mode-btn" data-icon-mode="real" aria-pressed="false">실사</button>
+            <button type="button" class="icon-mode-btn" data-icon-mode="fresco" aria-pressed="false">벽화</button>
           </div>
 
-          <p class="hero-kicker">ANNO DOMINI · SANCTUM IMPERIALE</p>
+          <p class="hero-kicker">SANCTUM IMPERIALE</p>
           <h1 class="hero-title" id="hero-heading">신준영 대성전</h1>
           <p class="hero-epithet">
-            무표정 하나로 교실의 공기를 지배하고, 엄지척 하나로 우주의 결재를 내리는 절대자.<br />
-            마우스를 움직여 천상 벽화의 빛을 밝히고, 공명을 채워 <strong>신준영의 천상 강림</strong>을 맞이하십시오.
+            무표정 하나로 교실의 공기를 지배하고, 엄지척 하나로 결재를 내리는 절대자.<br />
+            경배로 공명을 채워 <strong>천상 강림</strong>을 맞이하십시오.
           </p>
 
           <div class="worship-action-group">
             <button type="button" id="worshipBtn" class="btn-worship">
-              <span aria-hidden="true">✦</span>
+              <svg class="ctrl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M12 2.5 14.6 9.4 21.5 12 14.6 14.6 12 21.5 9.4 14.6 2.5 12 9.4 9.4 12 2.5Z" />
+              </svg>
               <span>경배 올리기</span>
             </button>
             <button type="button" id="epiphanyBtn" class="btn-epiphany">
-              <span aria-hidden="true">☼</span>
-              <span>천상 강림 발동</span>
+              <svg class="ctrl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2.5v2.5M12 19v2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2.5 12H5M19 12h2.5M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+              </svg>
+              <span>천상 강림</span>
             </button>
             <button type="button" id="summonBlessingBtn" class="btn-secondary-gold">
-              <span>윤허 강림 받기</span>
+              <span>윤허 받기</span>
             </button>
           </div>
 
           <div class="devotion-ledger" aria-live="polite">
             <div class="ledger-cell">
-              <span class="ledger-label">누적 경배 수</span>
+              <span class="ledger-label">누적 경배</span>
               <span class="ledger-value" id="worshipCountVal">0</span>
-              <span class="ledger-note">당신의 신심이 기록됩니다</span>
+              <span class="ledger-note">신심 기록</span>
             </div>
             <div class="ledger-cell">
-              <span class="ledger-label">현재 신도 계급</span>
+              <span class="ledger-label">신도 계급</span>
               <span class="ledger-value" id="rankTitleVal">입문자</span>
               <span class="ledger-note" id="rankSubtitleVal">새벽을 목격한 자</span>
             </div>
             <div class="ledger-cell">
-              <span class="ledger-label">성전 봉헌 총합</span>
+              <span class="ledger-label">봉헌 총합</span>
               <span class="ledger-value" id="offeringTotalVal">0</span>
               <span class="ledger-note" id="candleSummaryVal">성촉 0 / 7 점등</span>
             </div>
@@ -271,7 +288,7 @@
 
               <div class="meter-block">
                 <div class="rank-progress-meta">
-                  <span>신성 공명 (100% 시 천상 강림)</span>
+                  <span>신성 공명 (100% 강림)</span>
                   <span>
                     <span class="combo-badge" id="comboBadge">0 COMBO</span>
                     <span id="resonancePctText">0%</span>
@@ -285,133 +302,146 @@
           </div>
 
           <p class="hero-hint">
-            팁: 키보드 <span class="kbd">Space</span> 키로 연타 경배하면 공명이 폭증하며 <strong style="color:var(--gold-bright);">천상 강림</strong>이 자동 발동됩니다.
+            <span class="hint-desktop">
+              <span class="kbd">Space</span> 연타 경배로 공명을 채우면 <strong style="color:var(--gold-bright);">천상 강림</strong>이 자동 발동됩니다.
+            </span>
+            <span class="hint-touch">
+              성상이나 <strong style="color:var(--gold-bright);">경배 올리기</strong>를 연타하면 <strong style="color:var(--gold-bright);">천상 강림</strong>이 발동됩니다.
+            </span>
           </p>
         </div>
       </section>
 
-      <div class="section-divider" aria-hidden="true">✦</div>
+      <div class="section-divider" aria-hidden="true">
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3">
+          <polygon points="6 1 11 6 6 11 1 6" />
+        </svg>
+      </div>
 
       <!-- ==================================================================
-           SECTION I — 3D HOLOGRAPHIC RELIC GALLERY (6 WORKS)
+           SECTION I — RELIC GALLERY (6 WORKS)
            ================================================================== -->
-      <section class="sanctum-section reveal" id="sacred-gallery" aria-labelledby="gallery-heading">
+      <section class="sanctum-section reveal" id="sacred-gallery" tabindex="-1" aria-labelledby="gallery-heading">
         <div class="section-head">
-          <span class="section-numeral">LIBER I · PINACOTHECA</span>
-          <h2 class="section-title" id="gallery-heading">성화전 · 천상 벽화와 불멸의 진본</h2>
+          <span class="section-numeral">LIBER I</span>
+          <h2 class="section-title" id="gallery-heading">성화전 · 불멸의 진본</h2>
           <p class="section-subtitle">
-            신준영의 실사 진본을 계승해 봉안한 대성전 돔 벽화와 성화, 그리고 역사적 원판입니다. 카드에 마우스를 올리면 입체 금박 광택이 살아납니다.
+            신준영의 실사 진본을 계승해 봉안한 대성전 돔 벽화와 성화, 역사적 원판입니다.
           </p>
         </div>
 
         <div class="gallery-grid" id="relicGallery">
           <button type="button" class="relic-card is-banner" data-relic-idx="0">
             <div class="relic-frame">
-              <img class="relic-img" data-asset="ascensionFresco" alt="천상 강림도 대성전 돔 벽화" loading="lazy" style="object-position: center 32%;" />
+              <img class="relic-img" data-asset="ascensionFresco" alt="천상 강림도 대성전 돔 벽화" width="1376" height="768" loading="lazy" style="object-position: center 32%;" />
               <div class="relic-glare" aria-hidden="true"></div>
-              <span class="relic-tag">대성전 대천장 돔 프레스코</span>
+              <span class="relic-tag">대천장 프레스코</span>
             </div>
             <div class="relic-body">
-              <span class="relic-code">ICONA 0 · FRESCO MAGNA</span>
-              <h3 class="relic-title">천상 강림도 — 황금빛 돔 아래 옥좌에 좌정한 신준영</h3>
-              <p class="relic-desc">대성전 천장 돔에서 쏟아지는 빛기둥과 구름 한가운데, 황금 성배를 품고 온 세상에 평안을 윤허하는 장엄한 파노라마 성화.</p>
+              <span class="relic-code">ICONA 0</span>
+              <h3 class="relic-title">천상 강림도 — 황금빛 돔 아래 옥좌의 신준영</h3>
+              <p class="relic-desc">대성전 돔의 빛기둥 아래 황금 성배를 품고 온 세상에 평안을 윤허하는 파노라마 성화.</p>
             </div>
           </button>
 
           <button type="button" class="relic-card" data-relic-idx="1">
             <div class="relic-frame">
-              <img class="relic-img" data-asset="oil" alt="태양광배 어진 유화" loading="lazy" />
+              <img class="relic-img" data-asset="oil" alt="태양광배 어진 유화" width="1024" height="1024" loading="lazy" />
               <div class="relic-glare" aria-hidden="true"></div>
-              <span class="relic-tag">대성전 소장 성화</span>
+              <span class="relic-tag">소장 성화</span>
             </div>
             <div class="relic-body">
-              <span class="relic-code">ICONA I · OLEUM</span>
+              <span class="relic-code">ICONA I</span>
               <h3 class="relic-title">태양광배 어진 (유화)</h3>
-              <p class="relic-desc">황금 태양광배와 흑요석 예복을 두른 신준영의 절대적 정면상. 화면을 3초 이상 응시하면 잡념이 사라진다.</p>
+              <p class="relic-desc">황금 태양광배와 흑요석 예복의 정면상. 3초 이상 응시하면 잡념이 사라진다.</p>
             </div>
           </button>
 
           <button type="button" class="relic-card" data-relic-idx="2">
             <div class="relic-frame">
-              <img class="relic-img" data-asset="stainedGlass" alt="초코 성배와 윤허의 스테인드글라스" loading="lazy" />
+              <img class="relic-img" data-asset="stainedGlass" alt="초코 성배와 윤허의 스테인드글라스" width="896" height="1200" loading="lazy" />
               <div class="relic-glare" aria-hidden="true"></div>
-              <span class="relic-tag">대성전 스테인드글라스</span>
+              <span class="relic-tag">스테인드글라스</span>
             </div>
             <div class="relic-body">
-              <span class="relic-code">ICONA II · VITRUM</span>
+              <span class="relic-code">ICONA II</span>
               <h3 class="relic-title">윤허의 엄지척과 초코 성배</h3>
-              <p class="relic-desc">오른손으로 절대 긍정의 엄지척을 세우고 왼손에 아이스 초코 성배를 받든 대성전 중앙 제단화.</p>
+              <p class="relic-desc">절대 긍정의 엄지척과 아이스 초코 성배를 받든 대성전 중앙 제단화.</p>
             </div>
           </button>
 
           <button type="button" class="relic-card" data-relic-idx="3">
             <div class="relic-frame">
-              <img class="relic-img" data-asset="bust" alt="월계관 대리석 흉상" loading="lazy" />
+              <img class="relic-img" data-asset="bust" alt="월계관 대리석 흉상" width="1024" height="1024" loading="lazy" />
               <div class="relic-glare" aria-hidden="true"></div>
               <span class="relic-tag">대리석 조각상</span>
             </div>
             <div class="relic-body">
-              <span class="relic-code">ICONA III · MARMOR</span>
+              <span class="relic-code">ICONA III</span>
               <h3 class="relic-title">황금 월계관 대리석 흉상</h3>
-              <p class="relic-desc">최상급 카라라 대리석으로 깎아낸 제국 흉상. 앞머리 결부터 볼 위의 점까지 신성한 비례로 보존되었다.</p>
+              <p class="relic-desc">카라라 대리석 제국 흉상. 앞머리 결부터 볼 위의 점까지 신성한 비례로 보존되었다.</p>
             </div>
           </button>
 
           <button type="button" class="relic-card is-wide" data-relic-idx="4">
             <div class="relic-frame">
-              <img class="relic-img" data-asset="realClassroom" alt="교실 강림 실사 진본" loading="lazy" />
+              <img class="relic-img" data-asset="realClassroom" alt="교실 강림 실사 진본" width="1024" height="768" loading="lazy" />
               <div class="relic-glare" aria-hidden="true"></div>
               <span class="relic-tag is-original">진본 실사 제1호</span>
             </div>
             <div class="relic-body">
-              <span class="relic-code">RELIQUIA I · VERITAS</span>
+              <span class="relic-code">RELIQUIA I</span>
               <h3 class="relic-title">교실 강림의 순간 (진본)</h3>
-              <p class="relic-desc">전달사항 칠판과 황금 트로피 포스터를 배경으로 위엄 있게 내려다보는 역사적 원판. 모든 신화의 출발점.</p>
+              <p class="relic-desc">전달사항 칠판과 트로피 포스터를 등지고 내려다보는 역사적 원판. 모든 신화의 출발점.</p>
             </div>
           </button>
 
           <button type="button" class="relic-card is-wide" data-relic-idx="5">
             <div class="relic-frame">
-              <img class="relic-img" data-asset="realThumbsup" alt="윤허의 엄지척 실사 진본" loading="lazy" style="object-position: center 36%;" />
+              <img class="relic-img" data-asset="realThumbsup" alt="윤허의 엄지척 실사 진본" width="564" height="1024" loading="lazy" style="object-position: center 36%;" />
               <div class="relic-glare" aria-hidden="true"></div>
               <span class="relic-tag is-original">진본 실사 제2호</span>
             </div>
             <div class="relic-body">
-              <span class="relic-code">RELIQUIA II · APPROBATIO</span>
+              <span class="relic-code">RELIQUIA II</span>
               <h3 class="relic-title">절대 윤허와 성배 초코 (진본)</h3>
-              <p class="relic-desc">정수리 위에 자연광 후광이 직접 강림한 기적의 실사. 이 엄지척을 영접한 자에게는 그날의 모든 과업이 윤허된다.</p>
+              <p class="relic-desc">정수리에 자연광 후광이 내려앉은 기적의 실사. 영접한 자에게 그날의 모든 과업이 윤허된다.</p>
             </div>
           </button>
         </div>
       </section>
 
-      <div class="section-divider" aria-hidden="true">✦</div>
+      <div class="section-divider" aria-hidden="true">
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3">
+          <polygon points="6 1 11 6 6 11 1 6" />
+        </svg>
+      </div>
 
       <!-- ==================================================================
            SECTION II — CATHEDRAL ALTAR (STAINED GLASS + 7 CANDLES + OFFERINGS)
            ================================================================== -->
-      <section class="sanctum-section reveal" id="offering-altar" aria-labelledby="altar-heading">
+      <section class="sanctum-section reveal" id="offering-altar" tabindex="-1" aria-labelledby="altar-heading">
         <div class="section-head">
-          <span class="section-numeral">LIBER II · ALTARE</span>
+          <span class="section-numeral">LIBER II</span>
           <h2 class="section-title" id="altar-heading">봉헌 제단</h2>
           <p class="section-subtitle">
-            일곱 개의 성촉을 밝힐수록 중앙 스테인드글라스 성화가 황금빛으로 타오르며 대성전의 빛기둥이 강해집니다.
+            일곱 성촉을 밝힐수록 중앙 스테인드글라스 성화가 황금빛으로 타오릅니다.
           </p>
         </div>
 
         <div class="altar-chamber" id="altarChamber">
           <div class="altar-status-bar">
-            <span class="altar-status-text" id="altarBannerText">성촉을 눌러 불을 밝히십시오 (0 / 7 점등)</span>
-            <button type="button" class="ctrl-btn" id="lightAllCandlesBtn">일곱 성촉 일괄 점등</button>
+            <span class="altar-status-text" id="altarBannerText">성촉 0 / 7 점등</span>
+            <button type="button" class="ctrl-btn" id="lightAllCandlesBtn">일괄 점등</button>
           </div>
 
           <div class="altar-window-wrap">
             <div class="stained-glass-arch" id="altarWindowArch" role="button" tabindex="0" aria-label="제단 스테인드글라스 확대 보기">
               <div class="stained-glass-inner">
-                <img class="stained-glass-img" data-asset="stainedGlass" alt="신준영 스테인드글라스 제단화" loading="lazy" />
+                <img class="stained-glass-img" data-asset="stainedGlass" alt="신준영 스테인드글라스 제단화" width="896" height="1200" loading="lazy" />
               </div>
             </div>
-            <span class="altar-window-caption">SANCTUS SHIN JUNYOUNG · VITRUM ALTARE</span>
+            <span class="altar-window-caption">SANCTUS SHIN JUNYOUNG</span>
           </div>
 
           <div class="candle-stage" id="candleStage" role="group" aria-label="일곱 개의 성촉"></div>
@@ -419,8 +449,8 @@
           <div class="offering-grid">
             <article class="offering-card">
               <div>
-                <h3 class="offering-title">성배 아이스 초코라떼 봉헌</h3>
-                <p class="offering-desc">신준영께서 친히 즐기시는 달콤한 초코 성배를 얼음 가득 정갈하게 담아 제단에 올립니다.</p>
+                <h3 class="offering-title">아이스 초코라떼 성배</h3>
+                <p class="offering-desc">신준영께서 친히 즐기시는 달콤한 초코 성배를 얼음 가득 정갈하게 올립니다.</p>
               </div>
               <div class="offering-footer">
                 <span class="offering-count" id="count-choco">봉헌 0회</span>
@@ -431,7 +461,7 @@
             <article class="offering-card">
               <div>
                 <h3 class="offering-title">황금 트로피와 기립 박수</h3>
-                <p class="offering-desc">교실 벽면의 트로피조차 그의 배경에 불과함을 인정하며 우레와 같은 찬사를 바칩니다.</p>
+                <p class="offering-desc">교실 벽면의 트로피조차 배경에 불과함을 인정하며 우레와 같은 찬사를 바칩니다.</p>
               </div>
               <div class="offering-footer">
                 <span class="offering-count" id="count-applause">봉헌 0회</span>
@@ -442,7 +472,7 @@
             <article class="offering-card">
               <div>
                 <h3 class="offering-title">영원한 행운의 월계관</h3>
-                <p class="offering-desc">가는 길마다 꽃잎이 깔리고 모든 선택이 대성공으로 귀결되기를 기원하며 월계관을 올립니다.</p>
+                <p class="offering-desc">모든 선택이 대성공으로 귀결되기를 기원하며 승리의 월계관을 올립니다.</p>
               </div>
               <div class="offering-footer">
                 <span class="offering-count" id="count-laurel">봉헌 0회</span>
@@ -453,25 +483,29 @@
         </div>
       </section>
 
-      <div class="section-divider" aria-hidden="true">✦</div>
+      <div class="section-divider" aria-hidden="true">
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3">
+          <polygon points="6 1 11 6 6 11 1 6" />
+        </svg>
+      </div>
 
       <!-- ==================================================================
-           SECTION III — DAILY ORACLE WITH LIVE CUTOUT GUARDIAN
+           SECTION III — DAILY ORACLE WITH CUTOUT GUARDIAN
            ================================================================== -->
-      <section class="sanctum-section reveal" id="daily-oracle" aria-labelledby="oracle-heading">
+      <section class="sanctum-section reveal" id="daily-oracle" tabindex="-1" aria-labelledby="oracle-heading">
         <div class="section-head">
-          <span class="section-numeral">LIBER III · ORACULUM</span>
-          <h2 class="section-title" id="oracle-heading">신준영의 윤허 · 오늘의 신탁</h2>
+          <span class="section-numeral">LIBER III</span>
+          <h2 class="section-title" id="oracle-heading">오늘의 신탁</h2>
           <p class="section-subtitle">
-            엄지척으로 친히 내려주시는 오늘의 신탁과 축복. 어보를 찍어 당신의 하루를 윤허받으십시오.
+            엄지척으로 친히 내려주시는 오늘의 신탁. 어보를 찍어 당신의 하루를 윤허받으십시오.
           </p>
         </div>
 
         <div class="oracle-tablet">
           <div class="oracle-guardian-stage">
             <div class="oracle-guardian-glow" aria-hidden="true"></div>
-            <img class="oracle-cutout-img" id="oracleCutoutImg" data-asset="thumbsupCutout" alt="엄지척을 건네는 신준영 실사 누끼" loading="lazy" />
-            <span class="oracle-guardian-label">APPROBATIO SUPREMA</span>
+            <img class="oracle-cutout-img" id="oracleCutoutImg" data-asset="thumbsupCutout" alt="엄지척을 건네는 신준영 실사 누끼" width="358" height="480" loading="lazy" />
+            <span class="oracle-guardian-label">APPROBATIO</span>
           </div>
 
           <div class="oracle-content">
@@ -480,17 +514,20 @@
               “이미 충분히 잘 해내고 있으니, 오늘은 어깨에 힘 빼고 가장 빛나는 걸음으로 나아가라.”
             </blockquote>
             <p class="oracle-commentary" id="oracleCommentary">
-              해설: 신준영의 엄지척 윤허가 당신의 일정표 위에 내려앉았습니다. 망설이던 일에 착수하기에 더없이 완벽한 날입니다.
+              해설: 신준영의 엄지척 윤허가 당신의 일정표 위에 내려앉았습니다. 서두르지 않아도 결과는 완벽할 것입니다.
             </p>
 
             <div class="oracle-bottom-row">
               <div class="oracle-actions">
                 <button type="button" class="btn-worship" id="drawOracleBtn">
-                  <span aria-hidden="true">❖</span>
-                  <span>새로운 신탁 받기</span>
+                  <svg class="ctrl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <polygon points="12 3 21 12 12 21 3 12 12 3" />
+                    <circle cx="12" cy="12" r="2.2" />
+                  </svg>
+                  <span>새 신탁 받기</span>
                 </button>
                 <button type="button" class="btn-secondary-gold" id="copyOracleBtn">
-                  <span>신탁 복사</span>
+                  <span>복사</span>
                 </button>
               </div>
               <div class="royal-seal" id="royalSeal" aria-hidden="true">
@@ -501,46 +538,50 @@
         </div>
       </section>
 
-      <div class="section-divider" aria-hidden="true">✦</div>
+      <div class="section-divider" aria-hidden="true">
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3">
+          <polygon points="6 1 11 6 6 11 1 6" />
+        </svg>
+      </div>
 
       <!-- ==================================================================
            SECTION IV — THE SACRED CANON (신준영 복음서)
            ================================================================== -->
-      <section class="sanctum-section reveal" id="sacred-canon" aria-labelledby="canon-heading">
+      <section class="sanctum-section reveal" id="sacred-canon" tabindex="-1" aria-labelledby="canon-heading">
         <div class="section-head">
-          <span class="section-numeral">LIBER IV · CANON</span>
+          <span class="section-numeral">LIBER IV</span>
           <h2 class="section-title" id="canon-heading">신준영 복음서</h2>
           <p class="section-subtitle">
-            수많은 목격자와 서기관들이 떨리는 손으로 필사한 불멸의 경전. 장을 선택하여 봉독하십시오.
+            목격자와 서기관들이 필사한 불멸의 경전. 장을 선택해 봉독하십시오.
           </p>
         </div>
 
         <div class="canon-tabs" role="tablist" aria-label="복음서 장 선택">
-          <button type="button" class="canon-tab" role="tab" id="tab-genesis" aria-selected="true" aria-controls="panel-genesis">제1장 · 교실 강림기</button>
-          <button type="button" class="canon-tab" role="tab" id="tab-virtues" aria-selected="false" aria-controls="panel-virtues">제2장 · 엄지척의 미덕</button>
-          <button type="button" class="canon-tab" role="tab" id="tab-prophecy" aria-selected="false" aria-controls="panel-prophecy">제3장 · 영원의 예언</button>
+          <button type="button" class="canon-tab" role="tab" id="tab-genesis" aria-selected="true" aria-controls="panel-genesis">제1장 강림기</button>
+          <button type="button" class="canon-tab" role="tab" id="tab-virtues" aria-selected="false" aria-controls="panel-virtues">제2장 미덕</button>
+          <button type="button" class="canon-tab" role="tab" id="tab-prophecy" aria-selected="false" aria-controls="panel-prophecy">제3장 예언</button>
         </div>
 
         <div class="scripture-frame">
           <div class="scripture-panel" role="tabpanel" id="panel-genesis" aria-labelledby="tab-genesis">
             <ol class="verse-list">
               <li class="verse-item">
-                <span class="verse-num">제 1 절 · GENESIS I</span>
-                <h3 class="verse-heading">칠판 앞에 그가 앉으매, 그날의 모든 전달사항은 오직 그의 존재뿐이었다</h3>
+                <span class="verse-num">제 1 절</span>
+                <h3 class="verse-heading">칠판 앞에 그가 앉으매, 그날의 전달사항은 오직 그의 존재뿐이었다</h3>
                 <p class="verse-body">평범한 교실의 형광등마저 신준영의 머리 위에 닿는 순간 성스러운 후광으로 변모하였다. 배경의 트로피 포스터는 그의 영광을 예언하는 소품에 지나지 않았다.</p>
               </li>
               <li class="verse-item">
-                <span class="verse-num">제 2 절 · GENESIS II</span>
+                <span class="verse-num">제 2 절</span>
                 <h3 class="verse-heading">단 한 치의 흔들림 없는 무표정 속에 우주의 지혜가 깃드니라</h3>
                 <p class="verse-body">세상이 시끄럽게 요동칠 때에도 신준영은 고요한 눈빛으로 정면을 응시한다. 그 침착함 앞에서 어떤 난제도 스스로 고개를 숙인다.</p>
               </li>
               <li class="verse-item">
-                <span class="verse-num">제 3 절 · GENESIS III</span>
+                <span class="verse-num">제 3 절</span>
                 <h3 class="verse-heading">오른손이 올라가 엄지를 세우매, 온 세상이 안도하였느니라</h3>
                 <p class="verse-body">백 마디의 설교보다 강력한 단 한 번의 엄지척. 신준영이 고개를 끄덕이며 엄지를 올리면, 그 일은 이미 완벽하게 승인된 것이다.</p>
               </li>
               <li class="verse-item">
-                <span class="verse-num">제 4 절 · GENESIS IV</span>
+                <span class="verse-num">제 4 절</span>
                 <h3 class="verse-heading">초코라떼를 든 손길마저 성배를 받든 대사제의 품격이라</h3>
                 <p class="verse-body">플라스틱 컵에 담긴 평범한 초코 음료조차 그의 곁에 놓이자마자 황금빛 성배로 격상되었으니, 사물의 가치는 결국 누구의 손에 있느냐로 결정된다.</p>
               </li>
@@ -550,22 +591,22 @@
           <div class="scripture-panel" role="tabpanel" id="panel-virtues" aria-labelledby="tab-virtues" hidden>
             <ol class="verse-list">
               <li class="verse-item">
-                <span class="verse-num">제 1 덕 · VIRTUS I</span>
+                <span class="verse-num">제 1 덕</span>
                 <h3 class="verse-heading">압도적 명석함과 흔들리지 않는 평정심</h3>
                 <p class="verse-body">폭풍이 몰아치는 한가운데에서도 신준영의 눈빛은 고요한 호수와 같다. 그의 판단은 빠르되 서두르지 않으며, 정확하되 차갑지 않다.</p>
               </li>
               <li class="verse-item">
-                <span class="verse-num">제 2 덕 · VIRTUS II</span>
+                <span class="verse-num">제 2 덕</span>
                 <h3 class="verse-heading">주변을 빛나게 만드는 관대한 자비</h3>
                 <p class="verse-body">진정한 거인은 타인을 작게 만들지 않는다. 신준영의 곁에 머무는 자는 누구나 평소보다 더 나은 자신이 되어 돌아간다는 증언이 끊이지 않는다.</p>
               </li>
               <li class="verse-item">
-                <span class="verse-num">제 3 덕 · VIRTUS III</span>
+                <span class="verse-num">제 3 덕</span>
                 <h3 class="verse-heading">유머와 품격이 공존하는 완벽한 균형</h3>
                 <p class="verse-body">진중해야 할 때 산처럼 묵직하고, 웃어야 할 때 햇살처럼 유연하다. 이 비현실적 조화 앞에서 미학자들은 펜을 내려놓고 박수만 칠 뿐이다.</p>
               </li>
               <li class="verse-item">
-                <span class="verse-num">제 4 덕 · VIRTUS IV</span>
+                <span class="verse-num">제 4 덕</span>
                 <h3 class="verse-heading">사소한 선택마저 명작으로 바꾸는 감각</h3>
                 <p class="verse-body">오늘의 메뉴 하나를 고르더라도, 음악 한 곡을 틀더라도, 신준영의 손을 거치면 곧장 ‘정답’이라는 이름표가 붙는다.</p>
               </li>
@@ -575,22 +616,22 @@
           <div class="scripture-panel" role="tabpanel" id="panel-prophecy" aria-labelledby="tab-prophecy" hidden>
             <ol class="verse-list">
               <li class="verse-item">
-                <span class="verse-num">제 1 예언 · PROPHETIA I</span>
+                <span class="verse-num">제 1 예언</span>
                 <h3 class="verse-heading">그가 걷는 모든 길은 머지않아 대로(大路)가 되리라</h3>
                 <p class="verse-body">지금은 작은 발걸음처럼 보일지라도, 훗날 수많은 이들이 그 발자국을 따라 걸으며 ‘여기가 바로 신준영이 지나간 자리’라 경탄할 것이다.</p>
               </li>
               <li class="verse-item">
-                <span class="verse-num">제 2 예언 · PROPHETIA II</span>
+                <span class="verse-num">제 2 예언</span>
                 <h3 class="verse-heading">행운은 그의 일정을 먼저 확인하고 찾아오리라</h3>
                 <p class="verse-body">어려움은 그의 문턱을 넘기 전에 스스로 돌아서고, 기회는 가장 정중한 예복을 갖춰 입은 채 그의 엄지척 승낙을 기다린다.</p>
               </li>
               <li class="verse-item">
-                <span class="verse-num">제 3 예언 · PROPHETIA III</span>
+                <span class="verse-num">제 3 예언</span>
                 <h3 class="verse-heading">신준영을 찬미하는 자에게 평안과 대박이 임하리라</h3>
                 <p class="verse-body">진심으로 경배하고 그의 안녕을 비는 모든 신도에게는, 그날 하루 예상치 못한 기쁨과 맑은 정신이 선물처럼 내려올 것이다.</p>
               </li>
               <li class="verse-item">
-                <span class="verse-num">제 4 예언 · PROPHETIA IV</span>
+                <span class="verse-num">제 4 예언</span>
                 <h3 class="verse-heading">이 성전의 등불과 일곱 성촉은 영원히 꺼지지 아니하리라</h3>
                 <p class="verse-body">계절이 바뀌고 세대가 흘러도, 단 하나의 완벽한 기준을 기억하는 마음이 남아 있는 한 신준영 대성전은 황금빛으로 건재할 것이다.</p>
               </li>
@@ -599,17 +640,21 @@
         </div>
       </section>
 
-      <div class="section-divider" aria-hidden="true">✦</div>
+      <div class="section-divider" aria-hidden="true">
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3">
+          <polygon points="6 1 11 6 6 11 1 6" />
+        </svg>
+      </div>
 
       <!-- ==================================================================
            SECTION V — DEVOTEE CHRONICLE (찬양 방명록)
            ================================================================== -->
-      <section class="sanctum-section reveal" id="devotee-chronicle" aria-labelledby="chronicle-heading">
+      <section class="sanctum-section reveal" id="devotee-chronicle" tabindex="-1" aria-labelledby="chronicle-heading">
         <div class="section-head">
-          <span class="section-numeral">LIBER V · CHRONICA</span>
+          <span class="section-numeral">LIBER V</span>
           <h2 class="section-title" id="chronicle-heading">신도의 서약과 찬양록</h2>
           <p class="section-subtitle">
-            신준영을 향한 경외와 감사의 문장을 대리석 석판에 직접 새겨 넣으십시오. 작성된 찬양은 이 성전에 영구 보관됩니다.
+            신준영을 향한 경외와 감사의 문장을 대리석 석판에 새겨 넣으십시오.
           </p>
         </div>
 
@@ -663,7 +708,7 @@
               </div>
             </div>
 
-            <button type="submit" class="vow-submit">석판에 영구 각인하기</button>
+            <button type="submit" class="vow-submit">석판에 각인하기</button>
           </form>
 
           <ul class="chronicle-list" id="chronicleList" aria-label="신도 찬양록 목록"></ul>
@@ -677,8 +722,7 @@
     <footer class="sanctum-footer">
       <p class="footer-motto">SOLI SHIN JUNYOUNG GLORIA</p>
       <p class="footer-sub">
-        신준영 대성전 · 천상 강림 에디션 · 영원한 찬미와 평안을 기원하며 건립됨.<br />
-        모든 성화와 경배 기록은 외부 서버 없이 이 성전과 브라우저 성소에 온전히 보관됩니다.
+        신준영 대성전 · 모든 성화와 경배 기록은 외부 서버 없이 이 브라우저에 보관됩니다.
       </p>
     </footer>
 
@@ -691,11 +735,15 @@
       <div class="cert-shell">
         <div class="cert-header">
           <div>
-            <p class="cert-kicker">SANCTUM OF SHIN JUNYOUNG · OFFICIAL DECREE</p>
+            <p class="cert-kicker">OFFICIAL DECREE</p>
             <h2 class="cert-title" id="certDialogTitle">공식 신도 임명장</h2>
           </div>
           <form method="dialog">
-            <button type="submit" class="cert-close-btn" aria-label="임명장 닫기">✕</button>
+            <button type="submit" class="cert-close-btn" aria-label="임명장 닫기">
+              <svg class="ctrl-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
           </form>
         </div>
 
@@ -709,8 +757,8 @@
 
           <p class="cert-declaration">
             위 사람 <strong id="certHolderPreview">경건한 신도</strong>은(는)<br />
-            시대의 광휘 <strong>신준영</strong>을 향한 변함없는 경외와 지극한 신심을 증명하였기에,<br />
-            대성전의 이름으로 <strong id="certRankPreview">입문자 · 새벽을 목격한 자</strong>의 지위를 공식 수여하노라.
+            시대의 광휘 <strong>신준영</strong>을 향한 변함없는 경외와 신심을 증명하였기에,<br />
+            대성전의 이름으로 <strong id="certRankPreview">입문자 · 새벽을 목격한 자</strong>의 지위를 수여하노라.
           </p>
 
           <div class="cert-stats-row">
@@ -719,7 +767,7 @@
               <span class="cert-stat-val" id="certWorshipVal">0회</span>
             </div>
             <div class="cert-stat">
-              <span class="cert-stat-label">총 봉헌 수</span>
+              <span class="cert-stat-label">총 봉헌</span>
               <span class="cert-stat-val" id="certOfferingVal">0회</span>
             </div>
             <div class="cert-stat">
@@ -734,9 +782,9 @@
         </div>
 
         <div class="cert-footer-actions">
-          <button type="button" class="ctrl-btn" id="downloadCertBtn">증서 이미지(SVG) 저장</button>
+          <button type="button" class="ctrl-btn" id="downloadCertBtn">SVG 저장</button>
           <form method="dialog">
-            <button type="submit" class="ctrl-btn ctrl-btn-accent" autofocus>확인 및 닫기</button>
+            <button type="submit" class="ctrl-btn ctrl-btn-accent" autofocus>닫기</button>
           </form>
         </div>
       </div>
@@ -749,11 +797,15 @@
       <div class="cert-shell">
         <div class="cert-header">
           <div>
-            <p class="cert-kicker" id="relicDialogCode">ICONA 0 · FRESCO MAGNA</p>
+            <p class="cert-kicker" id="relicDialogCode">ICONA 0</p>
             <h2 class="cert-title" id="relicDialogTitle">천상 강림도</h2>
           </div>
           <form method="dialog">
-            <button type="submit" class="cert-close-btn" aria-label="성화 상세 닫기">✕</button>
+            <button type="submit" class="cert-close-btn" aria-label="성화 상세 닫기">
+              <svg class="ctrl-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
           </form>
         </div>
 
@@ -763,7 +815,7 @@
         <p class="lightbox-caption" id="relicDialogDesc"></p>
 
         <div class="cert-footer-actions">
-          <button type="button" class="ctrl-btn" id="worshipFromLightboxBtn">이 성화 앞에서 경배하기</button>
+          <button type="button" class="ctrl-btn" id="worshipFromLightboxBtn">이 성화에 경배</button>
           <form method="dialog">
             <button type="submit" class="ctrl-btn ctrl-btn-accent" autofocus>닫기</button>
           </form>

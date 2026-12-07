@@ -11,40 +11,40 @@ import type {
 
 export const RELICS: readonly RelicItem[] = [
   {
-    code: 'ICONA 0 · FRESCO MAGNA',
-    title: '천상 강림도 (대성전 대천장 돔 벽화)',
+    code: 'ICONA 0',
+    title: '천상 강림도 (대천장 돔 벽화)',
     src: ASSETS.ascensionFresco,
-    desc: '대성전 천장 돔에서 쏟아지는 빛기둥과 구름 한가운데, 황금 성배를 품고 온 세상에 평안을 윤허하는 장엄한 파노라마 성화.',
+    desc: '대성전 돔의 빛기둥 아래 황금 성배를 품고 온 세상에 평안을 윤허하는 파노라마 성화.',
   },
   {
-    code: 'ICONA I · OLEUM',
+    code: 'ICONA I',
     title: '태양광배 어진 (유화)',
     src: ASSETS.oil,
-    desc: '카라바조 화풍의 극적인 명암과 비잔틴 금박 태양광배 속에 모신 신준영의 정면 어진. 볼 위의 점과 흔들림 없는 시선까지 완벽히 계승한 대성전 제1국보.',
+    desc: '카라바조 명암과 비잔틴 금박 태양광배 속에 볼 위의 점과 흔들림 없는 시선까지 계승한 제1국보.',
   },
   {
-    code: 'ICONA II · VITRUM',
-    title: '윤허의 엄지척과 초코 성배 (스테인드글라스)',
+    code: 'ICONA II',
+    title: '윤허의 엄지척과 초코 성배',
     src: ASSETS.stainedGlass,
-    desc: '절대 긍정의 엄지척과 아이스 초코 성배를 영원한 유리 모자이크로 봉안한 고딕 대성당 창. 일곱 성촉이 모두 점등될 때 가장 찬란한 황금빛을 발한다.',
+    desc: '절대 긍정의 엄지척과 아이스 초코 성배를 봉안한 고딕 제단화. 칠성촉 완등 시 최고 광휘를 발한다.',
   },
   {
-    code: 'ICONA III · MARMOR',
+    code: 'ICONA III',
     title: '황금 월계관 대리석 흉상',
     src: ASSETS.bust,
-    desc: '순백의 카라라 대리석 위에 수공예 황금 월계관을 얹은 제국 흉상. 후대 고고학자들이 21세기 인류 미학의 정점으로 꼽는 걸작.',
+    desc: '순백의 카라라 대리석 위에 황금 월계관을 얹은 제국 흉상. 앞머리 결까지 신성한 비례로 보존되었다.',
   },
   {
-    code: 'RELIQUIA I · VERITAS',
-    title: '교실 강림의 순간 (실사 진본 제1호)',
+    code: 'RELIQUIA I',
+    title: '교실 강림의 순간 (진본 제1호)',
     src: ASSETS.realClassroom,
-    desc: '전달사항 칠판과 트로피 포스터를 등지고 고요히 정면을 내려다보는 역사적 원본 사진. 이 한 장의 카리스마에서 대성전의 역사가 시작되었다.',
+    desc: '전달사항 칠판과 트로피 포스터를 등지고 내려다보는 역사적 원판. 모든 신화의 출발점.',
   },
   {
-    code: 'RELIQUIA II · APPROBATIO',
-    title: '절대 윤허와 성배 초코 (실사 진본 제2호)',
+    code: 'RELIQUIA II',
+    title: '절대 윤허와 성배 초코 (진본 제2호)',
     src: ASSETS.realThumbsup,
-    desc: '정수리에 신비로운 빛줄기가 직접 내려앉은 순간 포착된 실사 진본. 엄지척과 초코 음료의 조합은 신도들 사이에서 ‘만사형통의 부적’으로 통한다.',
+    desc: '정수리에 자연광 후광이 내려앉은 기적의 실사. 엄지척과 초코 성배의 조합은 만사형통의 부적으로 통한다.',
   },
 ];
 

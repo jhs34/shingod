@@ -43,7 +43,7 @@ export function initGallery(deps: GalleryDeps): GalleryController {
     });
 
     card.addEventListener('pointermove', (e: PointerEvent) => {
-      if (deps.motion.isPaused()) return;
+      if (deps.motion.isPaused() || e.pointerType !== 'mouse') return;
       const r = card.getBoundingClientRect();
       const px = ((e.clientX - r.left) / r.width) * 100;
       const py = ((e.clientY - r.top) / r.height) * 100;

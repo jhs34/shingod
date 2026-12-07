@@ -72,12 +72,12 @@ export function initAltar(deps: AltarDeps): AltarController {
 
     if (litCount === 7) {
       altarChamber.classList.add('all-lit');
-      altarBanner.textContent = '칠성촉 완등 — 스테인드글라스 성화가 최고 광휘로 타오릅니다 (7 / 7)';
-      lightAllBtn.textContent = '성촉 모두 끄기';
+      altarBanner.textContent = '칠성촉 완등 · 7 / 7';
+      lightAllBtn.textContent = '모두 끄기';
     } else {
       altarChamber.classList.remove('all-lit');
-      altarBanner.textContent = `성촉을 밝혀 제단 성화에 빛을 더하십시오 (${litCount} / 7 점등)`;
-      lightAllBtn.textContent = '일곱 성촉 일괄 점등';
+      altarBanner.textContent = `성촉 ${litCount} / 7 점등`;
+      lightAllBtn.textContent = '일괄 점등';
     }
   }
 

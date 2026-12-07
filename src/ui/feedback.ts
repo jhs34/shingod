@@ -1,4 +1,3 @@
-import { ASSETS } from '../assets';
 import { BLESSING_QUOTES } from '../data/sanctumData';
 import { getEl } from './dom';
 
@@ -26,7 +25,7 @@ export class SanctumFeedback {
     if (this.toastTimer !== null) window.clearTimeout(this.toastTimer);
     this.toastTimer = window.setTimeout(() => {
       this.toastEl.classList.remove('is-shown');
-    }, 2900);
+    }, 2800);
   }
 
   public triggerBlessingPopup(customText?: string): void {
@@ -37,32 +36,27 @@ export class SanctumFeedback {
     if (this.blessingTimer !== null) window.clearTimeout(this.blessingTimer);
     this.blessingTimer = window.setTimeout(() => {
       this.blessingPop.classList.remove('is-active');
-    }, 2600);
+    }, 2500);
   }
 
-  public spawnPraise(text: string, x: number, y: number, withMiniCutout = false): void {
+  public spawnPraise(text: string, x: number, y: number, _withMiniCutout = false): void {
     if (this.isMotionPaused()) return;
     const el = document.createElement('span');
     el.className = 'praise-float';
     el.textContent = text;
-    const jitterX = (Math.random() - 0.5) * 74;
-    const safeX = Math.max(90, Math.min(window.innerWidth - 90, x + jitterX));
-    const safeY = Math.max(90, Math.min(window.innerHeight - 60, y - 10));
+
+    const jitterX = (Math.random() - 0.5) * 44;
+    const marginX = Math.min(130, Math.max(88, window.innerWidth * 0.3));
+    const headerH =
+      parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 78;
+    const minY = Math.max(88, headerH + 28);
+    const maxY = Math.max(minY + 32, window.innerHeight - 64);
+    const safeX = Math.max(marginX, Math.min(window.innerWidth - marginX, x + jitterX));
+    const safeY = Math.max(minY, Math.min(maxY, y - 10));
+
     el.style.left = `${safeX}px`;
     el.style.top = `${safeY}px`;
     this.praiseLayer.appendChild(el);
     window.setTimeout(() => el.remove(), 1420);
-
-    if (withMiniCutout) {
-      const img = document.createElement('img');
-      img.className = 'mini-cutout-float';
-      img.src = ASSETS.thumbsupCutout;
-      img.alt = '';
-      const offsetX = Math.random() > 0.5 ? 64 : -64;
-      img.style.left = `${Math.max(60, Math.min(window.innerWidth - 60, safeX + offsetX))}px`;
-      img.style.top = `${safeY + 12}px`;
-      this.praiseLayer.appendChild(img);
-      window.setTimeout(() => img.remove(), 1500);
-    }
   }
 }

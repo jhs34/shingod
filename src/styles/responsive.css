@@ -1,41 +1,318 @@
 /* ==========================================================================
-   RESPONSIVE
+   RESPONSIVE — SECTIONS I–V, FOOTER, TOAST & MODALS
+   (Header, nav, curtain, epiphany, hero & blessing live in css-core files.)
    ========================================================================== */
 @media (max-width: 960px) {
-  .nav-links { display: none; }
   .relic-card,
-  .relic-card.is-wide { grid-column: span 6; }
-  .relic-card.is-banner { grid-column: span 12; }
-  .verse-list,
-  .chronicle-layout,
-  .offering-grid { grid-template-columns: 1fr; }
-  .oracle-tablet {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 24px;
+  .relic-card.is-wide {
+    grid-column: span 6;
   }
-  .oracle-content { text-align: center; }
-  .oracle-bottom-row { justify-content: center; }
+
+  .relic-card.is-banner {
+    grid-column: span 12;
+  }
+
+  .relic-card.is-wide .relic-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .chronicle-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Section II: Compact horizontal offering list rows */
+  .offering-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .offering-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    gap: 12px;
+  }
+
+  .offering-card > div:first-child {
+    flex: 1;
+  }
+
+  .offering-title {
+    font-size: 0.86rem;
+    margin-bottom: 3px;
+  }
+
+  .offering-desc {
+    font-size: 0.74rem;
+    line-height: 1.48;
+  }
+
+  .offering-footer {
+    border-top: 0;
+    padding-top: 0;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .offering-count {
+    font-size: 0.7rem;
+  }
+
+  .offering-btn {
+    min-height: 36px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+  }
+
+  /* Section IV: Single-column scripture list */
+  .verse-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .verse-item:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
 }
 
 @media (max-width: 640px) {
-  .header-inner { padding: 10px 14px; }
-  .ctrl-btn .btn-hide-sm { display: none; }
-  .sanctum-section { padding: 64px 18px; }
-  .hero { padding: 44px 18px 64px; }
-  .hero-emblem-stage { width: 268px; height: 268px; }
-  .hero-medallion { width: 184px; height: 184px; }
-  .relic-card,
-  .relic-card.is-wide,
-  .relic-card.is-banner { grid-column: span 12; }
-  .devotion-ledger { grid-template-columns: 1fr; gap: 14px; padding: 18px 16px; }
-  .ledger-cell + .ledger-cell::before { display: none; }
-  .ledger-cell + .ledger-cell {
-    padding-top: 12px;
-    border-top: 1px solid hsla(40, 56%, 61%, 0.14);
+  /* Section I: 2-column museum catalog grid */
+  .gallery-grid {
+    gap: 10px;
   }
-  .rank-progress-wrap { grid-template-columns: 1fr; }
-  .candle-stage { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-  .cert-stats-row { grid-template-columns: 1fr; }
-  .blessing-cutout-img { width: 132px; }
+
+  .relic-card.is-banner {
+    grid-column: span 12;
+  }
+
+  .relic-card,
+  .relic-card.is-wide {
+    grid-column: span 6;
+  }
+
+  .relic-card.is-banner .relic-frame {
+    max-height: 190px;
+  }
+
+  .relic-card.is-wide .relic-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .relic-body {
+    padding: 10px 10px 12px;
+    gap: 3px;
+  }
+
+  .relic-title {
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+
+  .relic-desc {
+    font-size: 0.72rem;
+    line-height: 1.48;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  /* Section II: Compact Altar & 4+3 symmetric candles */
+  .altar-chamber {
+    padding: 16px 12px;
+  }
+
+  .altar-status-bar {
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+  }
+
+  .altar-status-text {
+    font-size: 0.8rem;
+  }
+
+  #lightAllCandlesBtn {
+    min-height: 34px;
+    padding: 5px 11px;
+    font-size: 0.74rem;
+    width: auto;
+  }
+
+  .stained-glass-arch {
+    width: min(156px, 46vw);
+    border-radius: 78px 78px 6px 6px;
+  }
+
+  .stained-glass-inner {
+    border-radius: 74px 74px 4px 4px;
+  }
+
+  .candle-stage {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 4px;
+    padding: 10px 0 14px;
+    margin-bottom: 18px;
+  }
+
+  .candle-btn {
+    flex: 0 0 calc(25% - 4px);
+    padding: 6px 2px;
+    gap: 4px;
+  }
+
+  .candle-visual {
+    width: 30px;
+    height: 66px;
+  }
+
+  .candle-halo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .candle-flame {
+    width: 9px;
+    height: 16px;
+  }
+
+  .candle-wax {
+    width: 13px;
+    height: calc(var(--wax-h, 66px) * 0.52);
+  }
+
+  .candle-holder {
+    width: 20px;
+    height: 5px;
+  }
+
+  .candle-name {
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  /* Section III: Compact Oracle */
+  .oracle-tablet {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 18px 16px;
+    gap: 14px;
+  }
+
+  .oracle-content {
+    text-align: center;
+  }
+
+  .oracle-cutout-img {
+    width: 108px;
+  }
+
+  .oracle-guardian-glow {
+    width: 104px;
+    height: 104px;
+  }
+
+  .oracle-bottom-row {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .oracle-actions .btn-worship,
+  .oracle-actions .btn-secondary-gold {
+    min-height: 38px;
+    padding: 7px 12px;
+    font-size: 0.78rem;
+    width: auto;
+    grid-column: auto;
+  }
+
+  /* Section IV: Single-row segmented tabs */
+  .canon-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .canon-tab {
+    min-height: 36px;
+    padding: 7px 6px;
+    font-size: 0.76rem;
+    letter-spacing: 0.02em;
+    border: 0;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .scripture-frame {
+    padding: 18px 14px;
+  }
+
+  /* Section V: Compact Chronicle */
+  .vow-form-card {
+    padding: 16px;
+  }
+
+  /* Modals: Compact & horizontal side-by-side footer actions */
+  .cert-shell {
+    padding: 16px;
+  }
+
+  .cert-close-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cert-stats-row {
+    gap: 6px;
+  }
+
+  .cert-footer-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .cert-footer-actions form {
+    width: 100%;
+  }
+
+  .cert-footer-actions .ctrl-btn {
+    width: 100%;
+    min-height: 40px;
+    padding: 7px 10px;
+    font-size: 0.8rem;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 340px) {
+  .relic-card,
+  .relic-card.is-wide {
+    grid-column: span 12;
+  }
+
+  .oracle-bottom-row {
+    flex-wrap: wrap;
+  }
+
+  .canon-tab {
+    font-size: 0.7rem;
+    padding: 7px 4px;
+  }
+
+  .cert-stat-val {
+    font-size: 0.74rem;
+  }
 }

@@ -115,21 +115,24 @@ export function initHero(deps: HeroDeps): HeroController {
   epiphanyOverlay.addEventListener('click', closeGrandEpiphany);
 
   // Hero Interactive Spotlight Reveal
-  if ('ResizeObserver' in window) {
-    let heroRect = heroEl.getBoundingClientRect();
-    const ro = new ResizeObserver(() => {
-      heroRect = heroEl.getBoundingClientRect();
-    });
-    ro.observe(heroEl);
+  const updateHeroSpotlight = (clientX: number, clientY: number): void => {
+    const heroRect = heroEl.getBoundingClientRect();
+    if (!heroRect.width || !heroRect.height) return;
+    const x = ((clientX - heroRect.left) / heroRect.width) * 100;
+    const y = ((clientY - heroRect.top) / heroRect.height) * 100;
+    heroEl.style.setProperty('--mouse-x', `${x.toFixed(2)}%`);
+    heroEl.style.setProperty('--mouse-y', `${y.toFixed(2)}%`);
+  };
 
-    heroEl.addEventListener('pointermove', (e: PointerEvent) => {
-      if (!heroRect.width || !heroRect.height) return;
-      const x = ((e.clientX - heroRect.left) / heroRect.width) * 100;
-      const y = ((e.clientY - heroRect.top) / heroRect.height) * 100;
-      heroEl.style.setProperty('--mouse-x', `${x.toFixed(2)}%`);
-      heroEl.style.setProperty('--mouse-y', `${y.toFixed(2)}%`);
-    });
-  }
+  heroEl.addEventListener('pointermove', (e: PointerEvent) => {
+    if (e.pointerType === 'touch') return;
+    updateHeroSpotlight(e.clientX, e.clientY);
+  });
+
+  heroEl.addEventListener('pointerdown', (e: PointerEvent) => {
+    if (e.pointerType !== 'touch') return;
+    updateHeroSpotlight(e.clientX, e.clientY);
+  });
 
   // Hero Icon 4-Mode Switcher
   const modeButtons = queryAll<HTMLButtonElement>('.icon-mode-btn');
@@ -230,7 +233,7 @@ export function initHero(deps: HeroDeps): HeroController {
   });
 
   emblemStage.addEventListener('pointermove', (e: PointerEvent) => {
-    if (deps.motion.isPaused()) return;
+    if (deps.motion.isPaused() || e.pointerType !== 'mouse') return;
     const r = emblemStage.getBoundingClientRect();
     const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
     const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;

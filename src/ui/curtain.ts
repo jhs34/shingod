@@ -4,6 +4,8 @@ import type { MotionController } from '../types/sanctum';
 import { getEl } from './dom';
 import type { SanctumFeedback } from './feedback';
 
+const GATE_SESSION_KEY = 'sanctum_gate_entered_v1';
+
 export interface CurtainDeps {
   readonly audio: CathedralAudioEngine;
   readonly canvas: CelestialCanvasEngine;
@@ -18,6 +20,22 @@ export interface CurtainController {
   isSilentBtnFocused(): boolean;
 }
 
+function hasEnteredThisSession(): boolean {
+  try {
+    return window.sessionStorage.getItem(GATE_SESSION_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markEnteredThisSession(): void {
+  try {
+    window.sessionStorage.setItem(GATE_SESSION_KEY, '1');
+  } catch {
+    // Ignore sessionStorage failures in private or restricted contexts
+  }
+}
+
 export function initCurtain(deps: CurtainDeps): CurtainController {
   const sanctumCurtain = getEl<HTMLElement>('sanctumCurtain');
   const enterSanctumBtn = getEl<HTMLButtonElement>('enterSanctumBtn');
@@ -27,9 +45,14 @@ export function initCurtain(deps: CurtainDeps): CurtainController {
 
   let gateBusy = false;
 
+  if (hasEnteredThisSession()) {
+    sanctumCurtain.hidden = true;
+  }
+
   function openCathedralDoors(withSound: boolean): void {
     if (gateBusy || sanctumCurtain.hidden) return;
     gateBusy = true;
+    markEnteredThisSession();
 
     if (withSound) {
       deps.audio.enableFromUserGesture();
@@ -40,22 +63,28 @@ export function initCurtain(deps: CurtainDeps): CurtainController {
     sanctumCurtain.classList.add('is-unlocking');
     window.setTimeout(() => {
       sanctumCurtain.classList.add('is-opening');
-      deps.canvas.burstParticles(window.innerWidth * 0.5, window.innerHeight * 0.45, 56);
-      deps.canvas.spawnShockwave(window.innerWidth * 0.5, window.innerHeight * 0.45, 280);
-    }, deps.motion.isPaused() ? 40 : 280);
+      deps.canvas.burstParticles(window.innerWidth * 0.5, window.innerHeight * 0.45, 32);
+      deps.canvas.spawnShockwave(window.innerWidth * 0.5, window.innerHeight * 0.45, 220);
+    }, deps.motion.isPaused() ? 30 : 200);
 
-    const doneDelay = deps.motion.isPaused() ? 340 : 1220;
+    const doneDelay = deps.motion.isPaused() ? 260 : 900;
     window.setTimeout(() => {
       sanctumCurtain.hidden = true;
       sanctumCurtain.classList.remove('is-unlocking', 'is-opening');
       gateBusy = false;
       worshipBtn.focus({ preventScroll: true });
-      deps.feedback.showToast('대성전의 문이 열렸습니다. 신준영의 영광을 경배하십시오.');
+      deps.feedback.showToast('대성전의 문이 열렸습니다.');
     }, doneDelay);
   }
 
   enterSanctumBtn.addEventListener('click', () => openCathedralDoors(true));
   enterSilentBtn.addEventListener('click', () => openCathedralDoors(false));
+
+  sanctumCurtain.addEventListener('click', (e: MouseEvent) => {
+    const target = e.target as Element | null;
+    if (!target || target.closest('button')) return;
+    openCathedralDoors(true);
+  });
 
   replayGateBtn.addEventListener('click', () => {
     if (gateBusy) return;

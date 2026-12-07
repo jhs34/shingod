@@ -86,7 +86,10 @@ export function initCertificate(deps: CertificateDeps): CertificateController {
   function syncCertificateView(): void {
     const rankInfo = getRankInfo(state.worshipCount);
     const now = new Date();
-    const dateStr = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일`;
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const dateStr = `${year}. ${month}. ${day}`;
     const holder = certHolderInput.value.trim() || '경건한 신도';
     certHolderPreview.textContent = holder;
     certRankPreview.textContent = `${rankInfo.current.title} · ${rankInfo.current.sub}`;

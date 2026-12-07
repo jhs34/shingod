@@ -26,18 +26,38 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 let motionPaused = prefersReducedMotion;
 
 const sanctumApp = getEl<HTMLElement>('sanctumApp');
+const sanctumHeader = document.querySelector<HTMLElement>('.sanctum-header');
 const motionToggleBtn = getEl<HTMLButtonElement>('motionToggleBtn');
-const motionLabel = getEl<HTMLElement>('motionLabel');
+const motionStateText = getEl<HTMLElement>('motionStateText');
 const audioToggleBtn = getEl<HTMLButtonElement>('audioToggleBtn');
-const audioLabel = getEl<HTMLElement>('audioLabel');
+const audioStateText = getEl<HTMLElement>('audioStateText');
 const celestialCanvasEl = getEl<HTMLCanvasElement>('celestial-canvas');
+
+function syncHeaderHeight(): void {
+  if (!sanctumHeader) return;
+  const h = Math.ceil(sanctumHeader.getBoundingClientRect().height);
+  if (h > 0) {
+    document.documentElement.style.setProperty('--header-height', `${h}px`);
+  }
+}
+
+syncHeaderHeight();
+if (sanctumHeader && 'ResizeObserver' in window) {
+  const headerObserver = new ResizeObserver(syncHeaderHeight);
+  headerObserver.observe(sanctumHeader);
+} else {
+  window.addEventListener('resize', syncHeaderHeight, { passive: true });
+}
 
 const motion: MotionController = {
   prefersReducedMotion,
   isPaused: () => motionPaused,
   apply: () => {
     sanctumApp.classList.toggle('motion-paused', motionPaused);
-    motionLabel.textContent = motionPaused ? '연출 재생' : '연출 정지';
+    motionToggleBtn.setAttribute('aria-pressed', String(motionPaused));
+    motionToggleBtn.classList.toggle('is-active', motionPaused);
+    motionStateText.textContent = motionPaused ? '재생' : '정지';
+    motionToggleBtn.title = motionPaused ? '배경 연출 재생' : '배경 연출 정지';
   },
   toggle: () => {
     motionPaused = !motionPaused;
@@ -53,7 +73,8 @@ function syncAudioBtnUI(): void {
   const enabled = audio.isEnabled();
   audioToggleBtn.setAttribute('aria-pressed', String(enabled));
   audioToggleBtn.classList.toggle('is-active', enabled);
-  audioLabel.textContent = enabled ? '성가 켬' : '성가 끔';
+  audioStateText.textContent = enabled ? '켬' : '끔';
+  audioToggleBtn.title = enabled ? '성가 끄기' : '성가 켜기';
 }
 
 audioToggleBtn.addEventListener('click', () => {
