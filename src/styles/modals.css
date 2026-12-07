@@ -1,0 +1,242 @@
+/* ==========================================================================
+   FOOTER & TOAST
+   ========================================================================== */
+.sanctum-footer {
+  border-top: 1px solid var(--gold-hairline);
+  padding: 52px 24px 64px;
+  text-align: center;
+  color: var(--ash);
+  font-size: 0.84rem;
+}
+
+.footer-motto {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--gold-pure);
+  letter-spacing: 0.2em;
+  margin: 0 0 12px;
+}
+
+.footer-sub { margin: 0; line-height: 1.7; }
+
+.sanctum-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 16px);
+  background: hsla(28, 14%, 10%, 0.96);
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-pure);
+  border-radius: var(--radius-sm);
+  padding: 12px 22px;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 120;
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+
+.sanctum-toast.is-shown {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ==========================================================================
+   NATIVE MODAL DIALOGS (CERTIFICATE & RELIC LIGHTBOX)
+   ========================================================================== */
+dialog.sanctum-modal {
+  width: min(650px, calc(100vw - 32px));
+  max-height: calc(100vh - 36px);
+  padding: 0;
+  border: 1px solid var(--gold-pure);
+  border-radius: var(--radius-md);
+  background: hsl(28, 12%, 8%);
+  color: var(--ivory);
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.9);
+  overflow: auto;
+}
+
+dialog.sanctum-modal.is-lightbox { width: min(780px, calc(100vw - 32px)); }
+dialog.sanctum-modal:modal { overscroll-behavior: contain; }
+
+dialog.sanctum-modal::backdrop {
+  background: rgba(7, 6, 5, 0.84);
+  backdrop-filter: blur(7px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.cert-shell {
+  padding: clamp(22px, 4vw, 38px);
+  position: relative;
+}
+
+.cert-shell::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--gold-hairline);
+  pointer-events: none;
+}
+
+.cert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.cert-kicker {
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  letter-spacing: 0.26em;
+  color: var(--gold-pure);
+  margin: 0 0 6px;
+}
+
+.cert-title {
+  font-family: var(--font-serif);
+  font-size: 1.46rem;
+  margin: 0;
+  letter-spacing: 0.08em;
+  color: var(--ivory);
+}
+
+.cert-close-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--gold-hairline);
+  color: var(--parchment);
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 1.15rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.cert-close-btn:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
+
+.cert-body {
+  text-align: center;
+  padding: 22px 14px;
+  border-top: 1px solid var(--gold-hairline);
+  border-bottom: 1px solid var(--gold-hairline);
+  margin-bottom: 20px;
+}
+
+.cert-portrait-seal {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold-pure);
+  box-shadow: 0 0 24px hsla(40, 70%, 58%, 0.35);
+  margin: 0 auto 16px;
+  display: block;
+}
+
+.cert-name-input-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.cert-name-input-row label { font-size: 0.84rem; color: var(--ash); }
+
+.cert-name-input {
+  background: var(--bg-obsidian);
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-hairline-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  text-align: center;
+  width: 210px;
+}
+
+.cert-declaration {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.88;
+  color: var(--parchment);
+  margin: 0 0 20px;
+}
+
+.cert-declaration strong { color: var(--gold-bright); font-weight: 700; }
+
+.cert-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.cert-stat {
+  background: hsla(30, 12%, 12%, 0.78);
+  border: 1px solid var(--gold-hairline);
+  border-radius: var(--radius-sm);
+  padding: 10px 8px;
+}
+
+.cert-stat-label {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ash);
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+
+.cert-stat-val {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  color: var(--ivory);
+  font-weight: 700;
+}
+
+.cert-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.lightbox-img-box {
+  background: hsl(28, 12%, 5%);
+  border: 1px solid var(--gold-hairline);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 60vh;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  font-size: 0.94rem;
+  color: var(--parchment);
+  margin: 0 0 18px;
+  line-height: 1.72;
+}
+

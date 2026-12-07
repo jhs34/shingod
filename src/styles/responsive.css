@@ -1,0 +1,41 @@
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 960px) {
+  .nav-links { display: none; }
+  .relic-card,
+  .relic-card.is-wide { grid-column: span 6; }
+  .relic-card.is-banner { grid-column: span 12; }
+  .verse-list,
+  .chronicle-layout,
+  .offering-grid { grid-template-columns: 1fr; }
+  .oracle-tablet {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 24px;
+  }
+  .oracle-content { text-align: center; }
+  .oracle-bottom-row { justify-content: center; }
+}
+
+@media (max-width: 640px) {
+  .header-inner { padding: 10px 14px; }
+  .ctrl-btn .btn-hide-sm { display: none; }
+  .sanctum-section { padding: 64px 18px; }
+  .hero { padding: 44px 18px 64px; }
+  .hero-emblem-stage { width: 268px; height: 268px; }
+  .hero-medallion { width: 184px; height: 184px; }
+  .relic-card,
+  .relic-card.is-wide,
+  .relic-card.is-banner { grid-column: span 12; }
+  .devotion-ledger { grid-template-columns: 1fr; gap: 14px; padding: 18px 16px; }
+  .ledger-cell + .ledger-cell::before { display: none; }
+  .ledger-cell + .ledger-cell {
+    padding-top: 12px;
+    border-top: 1px solid hsla(40, 56%, 61%, 0.14);
+  }
+  .rank-progress-wrap { grid-template-columns: 1fr; }
+  .candle-stage { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .cert-stats-row { grid-template-columns: 1fr; }
+  .blessing-cutout-img { width: 132px; }
+}
